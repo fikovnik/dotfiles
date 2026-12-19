@@ -1,4 +1,8 @@
 # Sync this machine with the other one. Run "unison work".
 root = /Users/krikava
+{{- if eq .chezmoi.hostname "pokhara" }}
 root = ssh://kathmandu//Users/krikava
+{{- else }}
+root = ssh://pokhara//Users/krikava
+{{- end }}
 include common
