@@ -9,9 +9,9 @@ servercmd = /opt/homebrew/bin/unison
 # Without this, Unison waits for ever after the network link stops.
 sshargs = -o ServerAliveInterval=30 -o ServerAliveCountMax=6
 
-# Phase 1: only Projects. To add the other folders later, remove the "#".
+# The folders to sync.
 path = Projects
-#path = Research
+path = Research
 path = Teaching
 
 # Unison copies the modification times of files. Git uses these times to find changed files.
@@ -66,8 +66,15 @@ ignore = Path Projects/Hub/SubMusic/bin
 
 # ---- Research ------------------------------------------------------------
 # A Path pattern starts at the root. In a Path pattern, "*" matches one folder level.
-#ignore = Path Research/Publications/*/experiments
-#ignore = Path Research/Projects/RCS/compile-results
+# The R sources have a script with the name "build". Git tracks it.
+ignorenot = Regex Research/.*/src/scripts/build
+ignorenot = Path Research/Publications/OOPSLA27-recordless/benchmark/build
+# Output of perf (git does not track it): 63 GB on kathmandu, 6 GB on pokhara.
+ignore = Regex Research/Publications/MPLR26/experiments/perf/(.*/)?results-[^/]*
+# SPEC CPU 2026 image and installation (14 GB).
+ignore = Path Research/Projects/bench/benchmarks
+# Output of the compile runs (4 GB).
+ignore = Path Research/Projects/RCS/compile-results
 
 # ---- Teaching ------------------------------------------------------------
 # Output of the test runs (git ignores it). One test run wrote files of 8 GB.
