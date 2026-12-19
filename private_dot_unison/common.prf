@@ -1,0 +1,67 @@
+# Shared Unison settings for pokhara and kathmandu.
+# chezmoi keeps this file the same on both machines.
+# Each machine has its own work.prf with the two roots. That file includes this file.
+# Do not add rules with the "i" or "N" keys in Unison: they go into work.prf. Edit this file.
+
+# Unison is not on the PATH of a non-interactive ssh session.
+servercmd = /opt/homebrew/bin/unison
+
+# Phase 1: only Projects. To add the other folders later, remove the "#".
+path = Projects
+#path = Research
+#path = Teaching
+
+# Unison copies the modification times of files. Git uses these times to find changed files.
+times = true
+
+# Unison accepts changes that have no conflict. It asks only about conflicts.
+auto = true
+
+# ---- Global rules --------------------------------------------------------
+# A Name pattern matches a file or a folder name at all depths.
+# On macOS, Unison ignores the case of letters: "target" also matches "Target".
+ignore = Name .DS_Store
+# Rust, sbt and Maven (target). CMake, Lean, Gradle and Xcode (build).
+ignore = Name {target,build,build-release,build-debug,CMakeFiles,DerivedData}
+# Swift, Zig, Lean, PlatformIO and ESPHome.
+ignore = Name {.build,.zig-cache,zig-cache,zig-out,.lake,.pio,.pioenvs,.piolibdeps,.esphome}
+# JavaScript.
+ignore = Name {node_modules,.next,.svelte-kit,.turbo,.parcel-cache}
+# Python.
+ignore = Name {.venv,venv,__pycache__,.pytest_cache,.mypy_cache,.ruff_cache,.tox,.ipynb_checkpoints}
+# Elixir, Haskell and OCaml.
+ignore = Name {_build,.elixir_ls,dist-newstyle,.stack-work,_opam}
+# Caches of editors and language servers.
+ignore = Name {.cache,.ccls-cache,.metals,.bloop,.bsp,.gradle,.dart_tool,.direnv}
+
+# ---- Exceptions to the global rules --------------------------------------
+# Git tracks these paths, thus they are source and not build output.
+# If a new repository tracks a file or a folder with a name from the global rules, add it here.
+ignorenot = Path Projects/mterm/resources/ghostty/src/build
+ignorenot = Path Projects/mterm/resources/ghostty/src/apprt/gtk/build
+ignorenot = Path Projects/Hub/SOM/CSOM/build
+ignorenot = Path Projects/ShiftIt/build
+ignorenot = Regex Projects/Hub/ripgrep/ci/docker/[^/]+/build
+ignorenot = Regex Projects/Hub/robigo/docs/.*/build
+ignorenot = Path Projects/r-analyzer/external/vast/{include,lib}/vast/Target
+# Test inputs in the LLVM source tree.
+ignorenot = Regex Projects/r-analyzer/external/llvm/.+/(target|build)
+
+# ---- Projects ------------------------------------------------------------
+# Unison syncs Projects/Hub. To stop that, remove the "#".
+#ignore = Path Projects/Hub
+# Build output with a name that the global rules do not match.
+ignore = Path Projects/Hub/vcpkg/{buildtrees,packages,downloads}
+ignore = Path Projects/r-analyzer/external/vast/builds
+ignore = Path Projects/audiobookshelf-garmin/bin
+ignore = Path Projects/Hub/SubMusic/bin
+
+# ---- Projects/mterm ------------------------------------------------------
+#ignore = Path Projects/mterm/<folder>
+
+# ---- Research ------------------------------------------------------------
+# A Path pattern starts at the root. In a Path pattern, "*" matches one folder level.
+#ignore = Path Research/Publications/*/experiments
+#ignore = Path Research/Projects/RCS/compile-results
+
+# ---- Teaching ------------------------------------------------------------
