@@ -9,6 +9,8 @@
 	autocrlf = input
 	# delta for everything paged: diff, log, show, blame, grep...
 	pager = delta
+	checkStat = minimal
+	trustctime = false
 
 [credential]
 	helper = osxkeychain
