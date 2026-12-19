@@ -9,7 +9,7 @@ servercmd = /opt/homebrew/bin/unison
 # Phase 1: only Projects. To add the other folders later, remove the "#".
 path = Projects
 #path = Research
-#path = Teaching
+path = Teaching
 
 # Unison copies the modification times of files. Git uses these times to find changed files.
 times = true
@@ -23,6 +23,8 @@ auto = true
 ignore = Name .DS_Store
 # Rust, sbt and Maven (target). CMake, Lean, Gradle and Xcode (build).
 ignore = Name {target,build,build-release,build-debug,CMakeFiles,DerivedData}
+# CMake build folders for each compiler, and CLion build folders.
+ignore = Name {build-*-release,build-*-debug,cmake-build-debug,cmake-build-release}
 # Swift, Zig, Lean, PlatformIO and ESPHome.
 ignore = Name {.build,.zig-cache,zig-cache,zig-out,.lake,.pio,.pioenvs,.piolibdeps,.esphome}
 # JavaScript.
@@ -65,3 +67,5 @@ ignore = Path Projects/Hub/SubMusic/bin
 #ignore = Path Research/Projects/RCS/compile-results
 
 # ---- Teaching ------------------------------------------------------------
+# Output of the test runs (git ignores it). One test run wrote files of 8 GB.
+ignore = Regex Teaching/NI-APR/.*/tests(-extra)?/actual
