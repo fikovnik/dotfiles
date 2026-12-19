@@ -5,6 +5,9 @@
 
 # Unison is not on the PATH of a non-interactive ssh session.
 servercmd = /opt/homebrew/bin/unison
+# If the other machine does not reply for 3 minutes, stop the sync.
+# Without this, Unison waits for ever after the network link stops.
+sshargs = -o ServerAliveInterval=30 -o ServerAliveCountMax=6
 
 # Phase 1: only Projects. To add the other folders later, remove the "#".
 path = Projects
